@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ChronoFlow - Smart Stopwatch</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo-area">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-stopwatch"></i>
+            </div>
+
+            <div>
+                <h2>Chrono<span>Flow</span></h2>
+                <small>SMART TIME TRACKER</small>
+            </div>
+
+        </div>
+
+        <div class="focus">
+            <span></span>
+            Focus Mode
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- TIMER -->
+
+        <section class="timer-section">
+
+            <p class="section-label">SESSION TIMER</p>
+
+            <div class="timer-ring">
+
+                <div class="timer-inner">
+
+                    <div id="timer">
+                        00:00<span>.00</span>
+                    </div>
+
+                    <p id="status">
+                        READY TO FOCUS
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="controls">
+
+                <button id="startBtn" class="btn start">
+                    <i class="fa-solid fa-play"></i>
+                    START
+                </button>
+
+                <button id="lapBtn" class="btn lap" disabled>
+                    <i class="fa-solid fa-flag"></i>
+                    LAP
+                </button>
+
+                <button id="resetBtn" class="btn reset">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    RESET
+                </button>
+
+            </div>
+
+
+            <!-- SHORTCUTS -->
+
+            <div class="shortcuts">
+
+                <span>
+                    <kbd>SPACE</kbd>
+                    Start / Pause
+                </span>
+
+                <span>
+                    <kbd>L</kbd>
+                    Lap
+                </span>
+
+                <span>
+                    <kbd>R</kbd>
+                    Reset
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+
+                <div class="icon purple">
+                    <i class="fa-solid fa-clock"></i>
+                </div>
+
+                <div>
+                    <small>TOTAL TIME</small>
+                    <h3 id="totalTime">00:00.00</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="icon green">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div>
+                    <small>BEST LAP</small>
+                    <h3 id="bestLap">--:--.--</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="icon orange">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div>
+                    <small>AVERAGE LAP</small>
+                    <h3 id="averageLap">--:--.--</h3>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="icon blue">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+
+                <div>
+                    <small>TOTAL LAPS</small>
+                    <h3 id="lapCount">0</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LAP ANALYTICS -->
+
+        <section class="card">
+
+            <div class="heading">
+
+                <div>
+                    <small>REAL-TIME ANALYSIS</small>
+                    <h2>Lap Analytics</h2>
+                </div>
+
+                <div id="performance" class="performance">
+                    <i class="fa-solid fa-bolt"></i>
+                    Waiting
+                </div>
+
+            </div>
+
+
+            <div id="lapList">
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+
+                    <h3>No laps recorded</h3>
+
+                    <p>
+                        Start the stopwatch and press LAP
+                        to track your intervals.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HISTORY -->
+
+        <section class="card">
+
+            <div class="heading">
+
+                <div>
+                    <small>YOUR ACTIVITY</small>
+                    <h2>Session History</h2>
+                </div>
+
+                <button id="clearHistory">
+                    Clear History
+                </button>
+
+            </div>
+
+            <div id="historyList">
+
+                <div class="history-empty">
+                    No completed sessions yet.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SUMMARY POPUP -->
+
+    <div id="modal" class="modal">
+
+        <div class="modal-box">
+
+            <button id="closeModal" class="close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="success">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <small>SESSION COMPLETE</small>
+
+            <h2>Great Work! 🎉</h2>
+
+            <div class="summary">
+
+                <div>
+                    <span>Total Time</span>
+                    <strong id="summaryTime">00:00.00</strong>
+                </div>
+
+                <div>
+                    <span>Total Laps</span>
+                    <strong id="summaryLaps">0</strong>
+                </div>
+
+                <div>
+                    <span>Best Lap</span>
+                    <strong id="summaryBest">--:--.--</strong>
+                </div>
+
+                <div>
+                    <span>Average</span>
+                    <strong id="summaryAverage">--:--.--</strong>
+                </div>
+
+            </div>
+
+            <button id="newSession" class="new-session">
+                <i class="fa-solid fa-play"></i>
+                Start New Session
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        ChronoFlow © 2026 | Track time. Understand performance.
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
